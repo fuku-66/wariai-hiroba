@@ -620,6 +620,93 @@ body:not(.thinking) #returnAnswer,body:not(.thinking) #writeAnswer{display:none}
  .diplomaPaper{break-inside:avoid}
 }
 
+/* Keep the actual question next to the student's work, without duplicating the text. */
+.thinking #askTools #draw{display:none}
+.thinking #askTools{padding:16px 4% 20px;gap:10px}
+.thinking #askTools :is(#hint,#openAnswers){flex:1 1 0;min-width:0;min-height:48px;padding:0 6px;font-size:16px}
+.thinking #askTools #hint .icon:last-child{display:none}
+.thinking #intro #title{font-size:clamp(21px,2.1vw,26px);margin:6px 0 9px}
+.thinking #intro .statement{font-size:clamp(17px,1.55vw,20px);line-height:1.75}
+.thinking #intro #garden{padding:4.5% 4.5% 26%;min-height:0}
+.thinking #promptBoard{padding:12px 5% 21px;border-radius:19px}
+.thinking #garden .friend{width:22%;bottom:1%}
+.thinking #garden .friend:first-of-type{left:17%}
+.thinking #garden .friend:last-of-type{right:17%}
+.thinking main{grid-template-columns:minmax(0,42fr) minmax(0,58fr);gap:18px}
+.thinking #intro{grid-column:1;grid-row:1/3;min-width:0;position:sticky;top:10px;z-index:1}
+body.thinking main #studio:not([hidden]),.thinking main .quiz{grid-column:2;width:100%;min-width:0}
+.thinking #studio{padding:16px 18px 20px;gap:10px}
+.thinking #task{padding:9px 0 7px}
+.thinking #tokens{margin-bottom:12px}
+.thinking #intro #tip{font-size:16px;margin:0 4% 18px;padding:12px}
+.thinking #schema>svg{max-height:clamp(142px,24vh,198px)}
+@media(min-width:861px) and (max-height:760px){
+ .thinking header{padding:10px 0}
+ .thinking #route,.thinking #stageStatus{margin-bottom:10px}
+ .thinking #garden .friend{width:18%}
+ .thinking #intro #garden{padding-bottom:21%}
+ .thinking #studio{padding:12px 16px 15px}
+ .thinking #pieces button{min-height:56px}
+ .thinking #schema>svg{max-height:21vh}
+}
+@media(max-width:860px){
+ .thinking main{grid-template-columns:minmax(0,1fr);gap:12px}
+ body.thinking main #studio:not([hidden]),.thinking main .quiz{grid-column:1}
+ .thinking #intro{display:contents}
+ .thinking #intro #garden{position:sticky;top:0;z-index:3;border-radius:18px;padding:8px;overflow:hidden;box-shadow:0 3px 6px #214c391c}
+ .thinking #garden .friend{display:none}
+ .thinking #promptBoard{border-radius:13px;border:2px solid white;padding:7px 4% 12px}
+ .thinking #intro #title{font-size:19px;margin:3px 0 5px}
+ .thinking #intro .statement{font-size:clamp(16px,2.7vw,18px);line-height:1.55}
+ .thinking #intro .pager button{width:36px;height:36px;min-height:36px}
+ .thinking #askTools{padding:0 0 3px}
+ .thinking #askTools button{font-size:clamp(14px,4vw,16px);min-height:43px;max-width:none}
+ .thinking #hint{background:white}
+ .thinking #intro #tip{margin:0}
+ .thinking #studio{padding:12px 3.5% 16px}
+ .thinking #schema>svg{max-height:175px}
+ .thinking #pieces button{min-height:54px}
+ .thinking #canvas{width:min(100%,75svh);margin-inline:auto}
+}
+@media(max-height:660px) and (max-width:860px){
+ .thinking #intro #garden{top:-55px}
+}
+@media(max-height:520px) and (max-width:860px){
+ .thinking #intro #garden{top:-86px}
+}
+/* Keep room for the worksheet when the question includes a diagram. */
+.thinking #garden:has(#givenPicture:not([hidden]),#chart:not([hidden])) .friend{display:none}
+.thinking #intro #garden:has(#givenPicture:not([hidden]),#chart:not([hidden])){padding-bottom:4.5%}
+.thinking #givenPicture svg{max-height:min(29svh,225px)}
+.thinking #chart svg{max-height:145px}
+@media(max-width:860px){
+ .thinking #intro #garden:has(#givenPicture:not([hidden]),#chart:not([hidden])){padding-bottom:8px}
+ .thinking #intro :is(#chart,#givenPicture){margin:5px auto 0}
+ .thinking #intro :is(#chart,#givenPicture) svg{max-height:min(19svh,155px)}
+ .thinking #chart .chartImg{margin-top:0}
+ .thinking #dial svg{max-height:30svh}
+}
+@media(min-width:540px) and (max-width:860px) and (max-height:570px){
+ .thinking #problem:has(#givenPicture:not([hidden]),#chart:not([hidden])){display:grid;grid-template-columns:1fr 33%;column-gap:8px}
+ .thinking #problem .qhead{grid-column:1/-1}
+ .thinking #intro :is(#givenPicture,#chart):not([hidden]){grid-column:2;grid-row:3}
+ .thinking #intro :is(#chart,#givenPicture) svg{max-height:24svh}
+}
+@media(min-width:540px) and (max-width:860px) and (max-height:570px){
+ .thinking #problem:has(#givenPicture:not([hidden]),#chart:not([hidden])) #title{grid-column:1/-1}
+ .thinking #problem .statement{grid-column:1;grid-row:3}
+}
+@media(min-width:861px) and (max-width:1110px){
+ .thinking #schema:has(#dial){flex-direction:column;gap:6px}
+ .thinking #dial{width:100%;max-width:360px}
+ .thinking #dial svg{max-height:clamp(175px,28svh,248px)}
+ .thinking .dialTools{width:100%;max-width:none}
+ .thinking #adjust{margin:6px 0 11px}
+ .thinking .nudges{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .thinking .nudges button{font-size:15px;padding:0}
+ .thinking .dialTools:has(#quantities) .nudges{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 </style>
 </head>
 <body class="thinking">
@@ -1036,7 +1123,7 @@ body:not(.thinking) #returnAnswer,body:not(.thinking) #writeAnswer{display:none}
   <div class="guidehead"><h2 id="guideTitle">ひろばの使い方</h2><button id="close" aria-label="閉じる"><svg class="icon"><use href="#cross"/></svg></button></div>
   <ol>
     <li><b>問題を選ぶ</b><p>8問正解で次のステージ、10問正解で金の王冠、100問正解で修了証だよ。「順番に進む」を押すと「自由に学ぶ」に切りかえられるよ。</p></li>
-    <li><b>「自分で作図」で条件を整理</b><p>点線のわくを選び、問題文に合う量や割合を入れよう。求める数は「？」で表そう。単位にも注目してね。「図をチェック」で見直せるよ。</p></li>
+    <li><b>作図ノートで条件を整理</b><p>点線のわくを選び、問題文に合う量や割合を入れよう。求める数は「？」で表そう。単位にも注目してね。「図をチェック」で見直せるよ。</p></li>
     <li><b>こまったらヒント</b><p>「ヒントを見る」で考えるきっかけが出るよ。まだまよったら「次のヒントを見る」を押そう。</p></li>
     <li><b>答えを選んで「答え合わせ」</b><p>図をかかずに答えてもいいよ。ちがっていたら、もう一度考えてみよう。</p></li>
     <li><b>正解したら「動く解説」</b><p>「スタート」で図が動くよ。「自分で作図」の「手がき」では見本と比べられるよ。</p></li>
@@ -7086,6 +7173,7 @@ $('returnAnswer').onclick=()=>{
   quizCard.hidden=true;show('openAnswers',true);
   $('title').focus({preventScroll:true});
   $('intro').scrollIntoView({block:'start'});
+  if(!$('intro').getClientRects().length)window.scrollTo(0,0);
 };
 function setClue(level){
   clueLevel=level;
@@ -7152,24 +7240,11 @@ function matchesSketch(d){
     default:return false;
   }
 }
-function setPracticeDrawing(on){
-  editing=on;
-  show('studio',on);
-  $('draw').setAttribute('aria-pressed',String(on));
-  $('draw').setAttribute('aria-expanded',String(on));
-  if(on){
-    switchTool(free);
-    $('studio').scrollIntoView({block:'nearest'});
-  }
-}
 function startAttempt(){
   document.body.classList.add('thinking');
   document.body.classList.remove('choosing','authoring');
   document.querySelector('.questionSketch')?.remove();
   $('promptBoard').append($('problem'));
-  $('askTools').prepend($('draw'));
-  $('draw').setAttribute('aria-controls','studio');
-  $('draw').onclick=()=>setPracticeDrawing(!editing);
   $('watch').setAttribute('aria-pressed','false');
   lessonNav.hidden=true;
   quizCard.hidden=true;
@@ -7181,7 +7256,9 @@ function startAttempt(){
   $('worked').replaceChildren();$('feedback').replaceChildren();$('model').replaceChildren();
   $('zoomPicture')?.replaceChildren();
   setClue(0);
-  setPracticeDrawing(false);
+  editing=true;
+  show('studio',true);
+  switchTool(free);
   questionPicture();
   drawingGuide.textContent='指やマウスで自由にかこう。見本は正解したあとに見られるよ。';
 }
